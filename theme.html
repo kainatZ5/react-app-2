@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theme Toggle App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.20.6/Babel.min.js"></script>
+
+  <script type="text/babel">
+    // Header Component
+    function Header({ theme }) {
+      return (
+        <header className={`p-4 text-center ${theme === 'dark' ? 'bg-gray-800 text-white' : 'bg-blue-600 text-white'}`}>
+          <h1 className="text-2xl font-bold">Theme Toggle App</h1>
+        </header>
+      );
+    }
+
+    // Main App Component
+    function App() {
+      const [theme, setTheme] = React.useState('light');
+
+      const toggleTheme = () => {
+        setTheme(theme === 'light' ? 'dark' : 'light');
+      };
+
+      return (
+        <div className={`min-h-screen ${theme === 'dark' ? 'bg-gray-900 text-white' : 'bg-gray-100 text-gray-800'}`}>
+          <Header theme={theme} />
+          <div className="flex flex-col items-center p-4">
+            <button
+              onClick={toggleTheme}
+              className={`px-4 py-2 rounded-lg font-semibold ${
+                theme === 'dark' ? 'bg-blue-500 text-white hover:bg-blue-600' : 'bg-blue-600 text-white hover:bg-blue-700'
+              }`}
+            >
+              Switch to {theme === 'light' ? 'Dark' : 'Light'} Theme
+            </button>
+            <p className="mt-4 text-lg">Current Theme: <span className="font-bold">{theme}</span></p>
+          </div>
+        </div>
+      );
+    }
+
+    // Render the App component
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
